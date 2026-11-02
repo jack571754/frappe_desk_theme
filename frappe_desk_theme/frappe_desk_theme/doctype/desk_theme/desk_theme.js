@@ -3,22 +3,77 @@
 
 const CRM_THEME_PRESETS = [
 	{
+		id: "bulk_trade",
+		select_val: "Bulk Trade (大宗商务板岩深蓝胶囊风 - 参考图2)",
+		name: "大宗商务板岩深蓝 (参考图2风格)",
+		desc: "深板岩灰蓝专业侧栏 + 冰蓝圆角胶囊表单输入框 + 科技蓝小节标题与下划线，沉稳大气",
+		badge: "推荐图2",
+		badge_class: "badge-primary",
+		preview: { nav: "#FFFFFF", side: "#283443", btn: "#0066CC", bg: "#F8F9FA" },
+		values: {
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#283443",
+			sidebar_background_color: "#283443",
+			sidebar_text_color: "#A0AEC0",
+			sidebar_hover_background_color: "rgba(255, 255, 255, 0.08)",
+			sidebar_hover_text_color: "#FFFFFF",
+			sidebar_selected_background_color: "#415165",
+			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "8px",
+			button_background_color: "#0066CC",
+			button_hover_background_color: "#0052A3",
+			button_text_color: "#FFFFFF",
+			button_hover_text_color: "#FFFFFF",
+			secondary_button_background_color: "#F0F2F5",
+			secondary_button_hover_background_color: "#E4E7ED",
+			secondary_button_text_color: "#1D2129",
+			secondary_button_hover_text_color: "#0066CC",
+			body_background_color: "#F8F9FA",
+			main_body_content_box_background_color: "#FFFFFF",
+			main_body_content_box_text_color: "#1D2129",
+			table_head_background_color: "#F7F8FA",
+			table_head_text_color: "#4E5969",
+			table_body_background_color: "#FFFFFF",
+			table_body_text_color: "#1D2129",
+			number_card_background_color: "#FFFFFF",
+			number_card_text_color: "#1D2129",
+			number_card_border_color: "#E5E6EB",
+			input_background_color: "#EAF3FB",
+			input_border_color: "#D2E6F8",
+			input_text_color: "#1D2129",
+			input_label_color: "#4E5969",
+			input_border_radius: "14px",
+			input_readonly_background_color: "#F2F3F5",
+			section_header_text_color: "#1875C4",
+			section_divider_color: "#E5E6EB",
+			tab_active_color: "#1875C4",
+			login_button_background_color: "#0066CC",
+			login_page_button_hover_background_color: "#0052A3",
+			login_button_text_color: "#FFFFFF",
+			login_box_background_color: "#FFFFFF",
+			login_page_background_color: "#283443",
+			footer_background_color: "#283443",
+			footer_text_color: "#8C8C8C"
+		}
+	},
+	{
 		id: "tech_blue",
 		select_val: "Tech Blue (经典商务蓝 - 纷享销客/销售易风)",
 		name: "经典商务蓝 (纷享销客 / 销售易风)",
 		desc: "中国主流科技 CRM 标准蓝白高雅配色，专业稳重，提升协同信任度",
 		badge: "最受欢迎",
 		badge_class: "badge-primary",
-		preview: { nav: "#0052D9", side: "#001529", btn: "#0052D9", bg: "#F2F3F5" },
+		preview: { nav: "#FFFFFF", side: "#001529", btn: "#0052D9", bg: "#F2F3F5" },
 		values: {
-			navbar_color: "#0052D9",
-			navbar_text_color: "#FFFFFF",
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#1D2129",
 			sidebar_background_color: "#001529",
 			sidebar_text_color: "#E6F7FF",
 			sidebar_hover_background_color: "#002140",
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#0052D9",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#0052D9",
 			button_hover_background_color: "#0039B3",
 			button_text_color: "#FFFFFF",
@@ -41,6 +96,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#E5E6EB",
 			input_text_color: "#1D2129",
 			input_label_color: "#4E5969",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#F0F2F5",
+			section_header_text_color: "#0052D9",
+			section_divider_color: "#E5E6EB",
+			tab_active_color: "#0052D9",
 			login_button_background_color: "#0052D9",
 			login_page_button_hover_background_color: "#0039B3",
 			login_button_text_color: "#FFFFFF",
@@ -67,6 +127,7 @@ const CRM_THEME_PRESETS = [
 			sidebar_hover_text_color: "#1F2329",
 			sidebar_selected_background_color: "#E8F3FF",
 			sidebar_selected_text_color: "#3370FF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#3370FF",
 			button_hover_background_color: "#2B58F0",
 			button_text_color: "#FFFFFF",
@@ -85,10 +146,15 @@ const CRM_THEME_PRESETS = [
 			number_card_background_color: "#FFFFFF",
 			number_card_text_color: "#1F2329",
 			number_card_border_color: "#DEE0E2",
-			input_background_color: "#F5F6F7",
+			input_background_color: "#FFFFFF",
 			input_border_color: "#DEE0E2",
 			input_text_color: "#1F2329",
 			input_label_color: "#646A73",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#F5F6F7",
+			section_header_text_color: "#1F2329",
+			section_divider_color: "#EAECEE",
+			tab_active_color: "#3370FF",
 			login_button_background_color: "#3370FF",
 			login_page_button_hover_background_color: "#2B58F0",
 			login_button_text_color: "#FFFFFF",
@@ -105,16 +171,17 @@ const CRM_THEME_PRESETS = [
 		desc: "沉稳大方中国红结合深色灰黑侧栏，彰显企业实力与品牌权威",
 		badge: "政企标配",
 		badge_class: "badge-danger",
-		preview: { nav: "#B20813", side: "#1F1A1B", btn: "#C41420", bg: "#F7F8FA" },
+		preview: { nav: "#FFFFFF", side: "#1F1A1B", btn: "#C41420", bg: "#F7F8FA" },
 		values: {
-			navbar_color: "#B20813",
-			navbar_text_color: "#FFFFFF",
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#1F2329",
 			sidebar_background_color: "#1F1A1B",
 			sidebar_text_color: "#F0E6E6",
 			sidebar_hover_background_color: "#2D2628",
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#C41420",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#C41420",
 			button_hover_background_color: "#9E0D17",
 			button_text_color: "#FFFFFF",
@@ -137,6 +204,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#E8D8D8",
 			input_text_color: "#2C1E1E",
 			input_label_color: "#6E4D4D",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#F0F2F5",
+			section_header_text_color: "#C41420",
+			section_divider_color: "#E5E6EB",
+			tab_active_color: "#C41420",
 			login_button_background_color: "#C41420",
 			login_page_button_hover_background_color: "#9E0D17",
 			login_button_text_color: "#FFFFFF",
@@ -153,16 +225,17 @@ const CRM_THEME_PRESETS = [
 		desc: "经典 ERP 绿与藏青蓝侧边栏，适合制造、供应链与商品计划管理",
 		badge: "ERP经典",
 		badge_class: "badge-success",
-		preview: { nav: "#00875A", side: "#091E42", btn: "#00875A", bg: "#F4F5F7" },
+		preview: { nav: "#FFFFFF", side: "#091E42", btn: "#00875A", bg: "#F4F5F7" },
 		values: {
-			navbar_color: "#00875A",
-			navbar_text_color: "#FFFFFF",
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#172B4D",
 			sidebar_background_color: "#091E42",
 			sidebar_text_color: "#EBECF0",
 			sidebar_hover_background_color: "#132D59",
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#00875A",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#00875A",
 			button_hover_background_color: "#006644",
 			button_text_color: "#FFFFFF",
@@ -185,6 +258,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#DFE1E6",
 			input_text_color: "#172B4D",
 			input_label_color: "#5E6C84",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#F4F5F7",
+			section_header_text_color: "#00875A",
+			section_divider_color: "#DFE1E6",
+			tab_active_color: "#00875A",
 			login_button_background_color: "#00875A",
 			login_page_button_hover_background_color: "#006644",
 			login_button_text_color: "#FFFFFF",
@@ -211,6 +289,7 @@ const CRM_THEME_PRESETS = [
 			sidebar_hover_text_color: "#FFD700",
 			sidebar_selected_background_color: "#FFB800",
 			sidebar_selected_text_color: "#141517",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#FFB800",
 			button_hover_background_color: "#E6A100",
 			button_text_color: "#141517",
@@ -233,6 +312,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#3A3B42",
 			input_text_color: "#F0E6D2",
 			input_label_color: "#D4C5A9",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#18191C",
+			section_header_text_color: "#FFD700",
+			section_divider_color: "#3A3B42",
+			tab_active_color: "#FFB800",
 			login_button_background_color: "#FFB800",
 			login_page_button_hover_background_color: "#E6A100",
 			login_button_text_color: "#141517",
@@ -249,16 +333,17 @@ const CRM_THEME_PRESETS = [
 		desc: "深紫渐变与紫金高亮，极具未来科技感，适合 AI/大数据应用系统",
 		badge: "未来科技",
 		badge_class: "badge-primary",
-		preview: { nav: "#2B1F47", side: "#171026", btn: "#722ED1", bg: "#F9F0FF" },
+		preview: { nav: "#FFFFFF", side: "#171026", btn: "#722ED1", bg: "#F9F0FF" },
 		values: {
-			navbar_color: "#2B1F47",
-			navbar_text_color: "#FFFFFF",
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#22075E",
 			sidebar_background_color: "#171026",
 			sidebar_text_color: "#EFDBFF",
 			sidebar_hover_background_color: "#271B3E",
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#722ED1",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#722ED1",
 			button_hover_background_color: "#531DAB",
 			button_text_color: "#FFFFFF",
@@ -277,10 +362,15 @@ const CRM_THEME_PRESETS = [
 			number_card_background_color: "#FFFFFF",
 			number_card_text_color: "#22075E",
 			number_card_border_color: "#D3ADF7",
-			input_background_color: "#F9F0FF",
+			input_background_color: "#FAF5FF",
 			input_border_color: "#D3ADF7",
 			input_text_color: "#22075E",
 			input_label_color: "#531DAB",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#F0E5FF",
+			section_header_text_color: "#722ED1",
+			section_divider_color: "#D3ADF7",
+			tab_active_color: "#722ED1",
 			login_button_background_color: "#722ED1",
 			login_page_button_hover_background_color: "#531DAB",
 			login_button_text_color: "#FFFFFF",
@@ -297,16 +387,17 @@ const CRM_THEME_PRESETS = [
 		desc: "清爽青翠蓝绿调，给人健康、环保与可持续发展的美学感受",
 		badge: "清爽健康",
 		badge_class: "badge-info",
-		preview: { nav: "#006D75", side: "#002329", btn: "#13C2C2", bg: "#E6FFFB" },
+		preview: { nav: "#FFFFFF", side: "#002329", btn: "#13C2C2", bg: "#E6FFFB" },
 		values: {
-			navbar_color: "#006D75",
-			navbar_text_color: "#FFFFFF",
+			navbar_color: "#FFFFFF",
+			navbar_text_color: "#002329",
 			sidebar_background_color: "#002329",
 			sidebar_text_color: "#E6FFFB",
 			sidebar_hover_background_color: "#003A45",
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#13C2C2",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#13C2C2",
 			button_hover_background_color: "#08979C",
 			button_text_color: "#FFFFFF",
@@ -329,6 +420,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#87E8DE",
 			input_text_color: "#002329",
 			input_label_color: "#006D75",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#D3F4F0",
+			section_header_text_color: "#08979C",
+			section_divider_color: "#87E8DE",
+			tab_active_color: "#13C2C2",
 			login_button_background_color: "#13C2C2",
 			login_page_button_hover_background_color: "#08979C",
 			login_button_text_color: "#FFFFFF",
@@ -355,6 +451,7 @@ const CRM_THEME_PRESETS = [
 			sidebar_hover_text_color: "#FFFFFF",
 			sidebar_selected_background_color: "#1677FF",
 			sidebar_selected_text_color: "#FFFFFF",
+			sidebar_selected_border_radius: "6px",
 			button_background_color: "#1677FF",
 			button_hover_background_color: "#0958D9",
 			button_text_color: "#FFFFFF",
@@ -377,6 +474,11 @@ const CRM_THEME_PRESETS = [
 			input_border_color: "#434343",
 			input_text_color: "#E5E5E5",
 			input_label_color: "#A6A6A6",
+			input_border_radius: "6px",
+			input_readonly_background_color: "#141414",
+			section_header_text_color: "#1677FF",
+			section_divider_color: "#303030",
+			tab_active_color: "#1677FF",
 			login_button_background_color: "#1677FF",
 			login_page_button_hover_background_color: "#0958D9",
 			login_button_text_color: "#FFFFFF",
@@ -512,52 +614,59 @@ frappe.ui.form.on("Desk Theme", {
 });
 
 /**
- * 嵌入到表单顶部的 8 款预设卡片渲染器
+ * 嵌入到表单顶部的 9 款预设卡片渲染器
  */
 function render_preset_cards_in_form(frm) {
 	if (!frm.fields_dict.preset_theme_html) return;
 
 	let html = `
 	<div style="padding: 10px 0 20px 0;">
-		<div style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
-			<span style="font-size: 13px; color: #666; font-weight: 500;">
-				👇 点击下方任意预设主题卡片，即可自动填充对应配色并保存切换：
+		<div style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;">
+			<span style="font-size: 13px; color: #4E5969; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+				<span>🎨</span> 请从以下 9 款企业级精选预设方案中选择（点击卡片即可一键切换并自动保存生效）：
 			</span>
-			<button class="btn btn-xs btn-default btn-reset-theme-in-form" style="display: inline-flex; align-items: center; gap: 4px; border-color: #FF4D4F; color: #FF4D4F; background: #FFF1F0; font-weight: 500;">
+			<button class="btn btn-xs btn-default btn-reset-theme-in-form" style="display: inline-flex; align-items: center; gap: 4px; border-color: #FF4D4F; color: #FF4D4F; background: #FFF1F0; font-weight: 500; border-radius: 4px; padding: 4px 10px;">
 				<span>↺ 重置默认主题</span>
 			</button>
 		</div>
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
 	`;
 
 	CRM_THEME_PRESETS.forEach(p => {
 		const isSelected = (frm.doc.preset_theme === p.select_val);
-		const borderStyle = isSelected ? "2px solid #3370FF" : "1px solid #E5E6EB";
-		const activeBadge = isSelected ? `<span class="badge badge-success" style="position: absolute; top: 10px; right: 10px; font-size: 10px;">当前生效</span>` : "";
+		const borderStyle = isSelected ? "2px solid #0066CC" : "1px solid #E5E6EB";
+		const cardBg = isSelected ? "#F8FBFF" : "#FFFFFF";
+		const activeBadge = isSelected ? `<span class="badge badge-primary" style="position: absolute; top: 10px; right: 10px; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #0066CC; color: #fff;">✓ 当前生效</span>` : `<span class="badge ${p.badge_class}" style="position: absolute; top: 10px; right: 10px; font-size: 10px; padding: 2px 6px; border-radius: 4px;">${p.badge}</span>`;
+
+		const navBg = p.preview.nav;
+		const navColor = (navBg.toUpperCase() === '#FFFFFF' || navBg === '#FFF') ? '#1D2129' : '#FFFFFF';
+		const navBorder = (navBg.toUpperCase() === '#FFFFFF' || navBg === '#FFF') ? 'border-right: 1px solid #E5E6EB;' : '';
+		const bgBg = p.preview.bg;
+		const bgTextColor = (bgBg === '#000000' || bgBg === '#0E0F11') ? '#E5E5E5' : '#666666';
 
 		html += `
 		<div class="in-form-theme-card" data-id="${p.id}" style="
 			border: ${borderStyle};
 			border-radius: 8px;
-			padding: 12px;
-			background: #fff;
+			padding: 14px;
+			background: ${cardBg};
 			cursor: pointer;
 			position: relative;
 			transition: all 0.2s ease;
-			box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-		" onmouseover="this.style.borderColor='#3370FF'; this.style.boxShadow='0 4px 12px rgba(51,112,255,0.15)'" onmouseout="this.style.borderColor='${isSelected ? '#3370FF' : '#E5E6EB'}'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.03)'">
+			box-shadow: ${isSelected ? '0 4px 12px rgba(0,102,204,0.12)' : '0 1px 3px rgba(0,0,0,0.03)'};
+		" onmouseover="this.style.borderColor='#0066CC'; this.style.boxShadow='0 4px 12px rgba(0,102,204,0.18)'" onmouseout="this.style.borderColor='${isSelected ? '#0066CC' : '#E5E6EB'}'; this.style.boxShadow='${isSelected ? '0 4px 12px rgba(0,102,204,0.12)' : '0 1px 3px rgba(0,0,0,0.03)'}'">
 			${activeBadge}
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 6px; padding-right: 70px;">
 				<span style="font-weight: 600; font-size: 13px; color: #1D2129;">${p.name}</span>
 			</div>
-			<p style="font-size: 11px; color: #86909C; margin-bottom: 10px; line-height: 1.4; height: 30px; overflow: hidden;">
+			<p style="font-size: 12px; color: #86909C; margin-bottom: 12px; line-height: 1.4; height: 34px; overflow: hidden;">
 				${p.desc}
 			</p>
-			<div style="display: flex; height: 24px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);">
-				<div style="flex: 2; background: ${p.preview.nav}; text-align: center; color: #fff; font-size: 9px; line-height: 24px;">顶栏</div>
-				<div style="flex: 1.5; background: ${p.preview.side}; text-align: center; color: #fff; font-size: 9px; line-height: 24px;">侧栏</div>
-				<div style="flex: 1.5; background: ${p.preview.btn}; text-align: center; color: #fff; font-size: 9px; line-height: 24px;">按钮</div>
-				<div style="flex: 2; background: ${p.preview.bg}; text-align: center; color: #666; font-size: 9px; line-height: 24px;">背景</div>
+			<div style="display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);">
+				<div style="flex: 2; background: ${navBg}; ${navBorder} text-align: center; color: ${navColor}; font-size: 10px; font-weight: 500; line-height: 26px;">顶栏</div>
+				<div style="flex: 1.5; background: ${p.preview.side}; text-align: center; color: #fff; font-size: 10px; font-weight: 500; line-height: 26px;">侧栏</div>
+				<div style="flex: 1.5; background: ${p.preview.btn}; text-align: center; color: ${p.values.button_text_color || '#fff'}; font-size: 10px; font-weight: 500; line-height: 26px;">按钮</div>
+				<div style="flex: 2; background: ${bgBg}; text-align: center; color: ${bgTextColor}; font-size: 10px; font-weight: 500; line-height: 26px;">背景</div>
 			</div>
 		</div>
 		`;
@@ -634,35 +743,41 @@ function apply_preset_values_to_form(frm, preset) {
 function open_crm_theme_presets_dialog(frm) {
 	let html = `
 	<div style="padding: 10px 0;">
-		<p style="color: #666; font-size: 13px; margin-bottom: 16px;">
-			请从以下 8 款中国主流 CRM & ERP 预设配色方案中选择。点击方案卡片后将自动填入对应配色并触发保存预览。
+		<p style="color: #4E5969; font-size: 13px; margin-bottom: 16px; font-weight: 500;">
+			请从以下 9 款中国企业级精选预设配色方案中选择。点击方案卡片后将自动填入对应配色并触发保存生效：
 		</p>
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px;">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
 	`;
 
 	CRM_THEME_PRESETS.forEach(p => {
+		const navBg = p.preview.nav;
+		const navColor = (navBg.toUpperCase() === '#FFFFFF' || navBg === '#FFF') ? '#1D2129' : '#FFFFFF';
+		const navBorder = (navBg.toUpperCase() === '#FFFFFF' || navBg === '#FFF') ? 'border-right: 1px solid #E5E6EB;' : '';
+		const bgBg = p.preview.bg;
+		const bgTextColor = (bgBg === '#000000' || bgBg === '#0E0F11') ? '#E5E5E5' : '#666666';
+
 		html += `
 		<div class="crm-theme-card-dialog" data-id="${p.id}" style="
 			border: 1px solid #E5E6EB;
 			border-radius: 8px;
-			padding: 12px;
+			padding: 14px;
 			background: #fff;
 			cursor: pointer;
 			transition: all 0.2s ease;
-			box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-		" onmouseover="this.style.borderColor='#3370FF'; this.style.boxShadow='0 4px 12px rgba(51,112,255,0.15)'" onmouseout="this.style.borderColor='#E5E6EB'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.03)'">
+			box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+		" onmouseover="this.style.borderColor='#0066CC'; this.style.boxShadow='0 4px 12px rgba(0,102,204,0.18)'" onmouseout="this.style.borderColor='#E5E6EB'; this.style.boxShadow='0 1px 3px rgba(0,0,0,0.03)'">
 			<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
 				<span style="font-weight: 600; font-size: 13px; color: #1D2129;">${p.name}</span>
 				<span class="badge ${p.badge_class}" style="font-size: 10px; padding: 2px 6px; border-radius: 4px;">${p.badge}</span>
 			</div>
-			<p style="font-size: 11px; color: #86909C; margin-bottom: 10px; line-height: 1.4; height: 30px; overflow: hidden;">
+			<p style="font-size: 12px; color: #86909C; margin-bottom: 12px; line-height: 1.4; height: 34px; overflow: hidden;">
 				${p.desc}
 			</p>
-			<div style="display: flex; height: 26px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);">
-				<div style="flex: 2; background: ${p.preview.nav}; text-align: center; color: #fff; font-size: 9px; line-height: 26px;">顶栏</div>
-				<div style="flex: 1.5; background: ${p.preview.side}; text-align: center; color: #fff; font-size: 9px; line-height: 26px;">侧栏</div>
-				<div style="flex: 1.5; background: ${p.preview.btn}; text-align: center; color: #fff; font-size: 9px; line-height: 26px;">按钮</div>
-				<div style="flex: 2; background: ${p.preview.bg}; text-align: center; color: #666; font-size: 9px; line-height: 26px;">背景</div>
+			<div style="display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);">
+				<div style="flex: 2; background: ${navBg}; ${navBorder} text-align: center; color: ${navColor}; font-size: 10px; font-weight: 500; line-height: 26px;">顶栏</div>
+				<div style="flex: 1.5; background: ${p.preview.side}; text-align: center; color: #fff; font-size: 10px; font-weight: 500; line-height: 26px;">侧栏</div>
+				<div style="flex: 1.5; background: ${p.preview.btn}; text-align: center; color: ${p.values.button_text_color || '#fff'}; font-size: 10px; font-weight: 500; line-height: 26px;">按钮</div>
+				<div style="flex: 2; background: ${bgBg}; text-align: center; color: ${bgTextColor}; font-size: 10px; font-weight: 500; line-height: 26px;">背景</div>
 			</div>
 		</div>
 		`;
@@ -674,7 +789,7 @@ function open_crm_theme_presets_dialog(frm) {
 	`;
 
 	const d = new frappe.ui.Dialog({
-		title: __('🎨 选择中国 CRM 风格预设主题'),
+		title: __('🎨 选择中国企业级精选预设主题'),
 		size: 'large',
 		fields: [
 			{
@@ -703,7 +818,3 @@ function open_crm_theme_presets_dialog(frm) {
 		});
 	}, 100);
 }
-
-
-
-

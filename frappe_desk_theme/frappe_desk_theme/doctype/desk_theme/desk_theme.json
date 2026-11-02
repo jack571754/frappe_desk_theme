@@ -55,6 +55,9 @@
   "column_break_ojdd",
   "main_body_content_box_background_color",
   "main_body_content_box_text_color",
+  "section_header_text_color",
+  "section_divider_color",
+  "tab_active_color",
   "sidebar_section",
   "sidebar_background_color",
   "sidebar_hover_background_color",
@@ -63,6 +66,7 @@
   "sidebar_text_color",
   "sidebar_hover_text_color",
   "sidebar_selected_text_color",
+  "sidebar_selected_border_radius",
   "table_tab",
   "list_table_section",
   "table_head_background_color",
@@ -82,6 +86,8 @@
   "input_tab",
   "input_background_color",
   "input_border_color",
+  "input_border_radius",
+  "input_readonly_background_color",
   "column_break_pdaj",
   "input_text_color",
   "input_label_color",
@@ -110,7 +116,7 @@
    "fieldname": "preset_theme",
    "fieldtype": "Select",
    "label": "预设主题方案",
-   "options": "Custom\nTech Blue (经典商务蓝 - 纷享销客/销售易风)\nFeishu Light (极简飞书风 - 飞书/钉钉纯白高雅)\nChinese Red (尊贵中国红 - 国企/政企/大型制造)\nEmerald Green (翡翠智造绿 - 用友/鼎捷 ERP 风)\nObsidian Gold (曜石黑金 - 字节/高定品牌风)\nPurple Tech (紫金未来 - AI/大模型科技风)\nTeal Harmony (青翠和弦 - 医药/医疗/新能源)\nDark Mode (高级暗黑夜色 - 护眼极客模式)"
+   "options": "Custom\nBulk Trade (大宗商务板岩深蓝胶囊风 - 参考图2)\nTech Blue (经典商务蓝 - 纷享销客/销售易风)\nFeishu Light (极简飞书风 - 飞书/钉钉纯白高雅)\nChinese Red (尊贵中国红 - 国企/政企/大型制造)\nEmerald Green (翡翠智造绿 - 用友/鼎捷 ERP 风)\nObsidian Gold (曜石黑金 - 字节/高定品牌风)\nPurple Tech (紫金未来 - AI/大模型科技风)\nTeal Harmony (青翠和弦 - 医药/医疗/新能源)\nDark Mode (高级暗黑夜色 - 护眼极客模式)"
   },
   {
    "fieldname": "preset_theme_html",
@@ -553,6 +559,36 @@
    "fieldname": "footer_text_color",
    "fieldtype": "Color",
    "label": "Text Color"
+  },
+  {
+   "fieldname": "input_border_radius",
+   "fieldtype": "Data",
+   "label": "Input Border Radius"
+  },
+  {
+   "fieldname": "input_readonly_background_color",
+   "fieldtype": "Color",
+   "label": "Readonly Input Background Color"
+  },
+  {
+   "fieldname": "section_header_text_color",
+   "fieldtype": "Color",
+   "label": "Section Header Text Color"
+  },
+  {
+   "fieldname": "section_divider_color",
+   "fieldtype": "Color",
+   "label": "Section Divider Color"
+  },
+  {
+   "fieldname": "tab_active_color",
+   "fieldtype": "Color",
+   "label": "Tab Active Color"
+  },
+  {
+   "fieldname": "sidebar_selected_border_radius",
+   "fieldtype": "Data",
+   "label": "Sidebar Selected Border Radius"
   }
  ],
  "grid_page_length": 50,

@@ -293,7 +293,7 @@ class FrappeDeskTheme {
             '--navbar-toggler-border', '--breadcrumb-disabled-color', '--help-nav-link-color', '--help-nav-link-stroke',
             '--hide-app-switcher', '--app-switcher-pointer-events', '--footer-bg', '--footer-color', '--footer-border',
             '--footer-display', '--footer-powered-color', '--footer-link-color', '--footer-link-hover-color',
-            '--carousel-fade-opacity', '--login-bg-carousel-image'
+            '--carousel-fade-opacity', '--login-bg-carousel-image', '--sidebar-selected-radius', '--sidebar-header-color', '--sidebar-user-color', '--tab-active-color', '--section-divider-color', '--section-header-color', '--input-readonly-bg', '--input-border-radius'
         ];
 
         // Remove each CSS variable from document root
@@ -444,6 +444,64 @@ class FrappeDeskTheme {
         if (theme.input_label_color) {
             root.style.setProperty('--input-label-color', theme.input_label_color);
         }
+        if (theme.input_border_radius) {
+            let radius = theme.input_border_radius.toString().trim();
+            if (!radius.endsWith('px') && !radius.endsWith('rem') && !radius.endsWith('%')) {
+                radius = `${radius}px`;
+            }
+            root.style.setProperty('--input-border-radius', radius);
+        }
+        if (theme.input_readonly_background_color) {
+            root.style.setProperty('--input-readonly-bg', theme.input_readonly_background_color);
+        }
+        if (theme.section_header_text_color) {
+            root.style.setProperty('--section-header-color', theme.section_header_text_color);
+        }
+        if (theme.section_divider_color) {
+            root.style.setProperty('--section-divider-color', theme.section_divider_color);
+        }
+        if (theme.tab_active_color) {
+            root.style.setProperty('--tab-active-color', theme.tab_active_color);
+        }
+        
+        // Compute sidebar brightness to ensure header & user profile have high contrast
+        const isDarkColor = (color) => {
+            if (!color) return true;
+            color = color.trim();
+            if (color.startsWith('rgb')) {
+                const match = color.match(/\d+/g);
+                if (match && match.length >= 3) {
+                    const r = parseInt(match[0], 10);
+                    const g = parseInt(match[1], 10);
+                    const b = parseInt(match[2], 10);
+                    return (r * 299 + g * 587 + b * 114) / 1000 < 160;
+                }
+            }
+            let c = color.replace('#', '');
+            if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+            if (c.length === 6) {
+                const r = parseInt(c.substr(0, 2), 16);
+                const g = parseInt(c.substr(2, 2), 16);
+                const b = parseInt(c.substr(4, 2), 16);
+                const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+                return brightness < 160;
+            }
+            return true;
+        };
+
+        const sidebarIsDark = isDarkColor(theme.sidebar_background_color);
+        const sidebarHeaderColor = sidebarIsDark ? '#FFFFFF' : '#1F2329';
+        root.style.setProperty('--sidebar-header-color', sidebarHeaderColor);
+        root.style.setProperty('--sidebar-user-color', sidebarHeaderColor);
+
+        if (theme.sidebar_selected_border_radius) {
+            let sRadius = theme.sidebar_selected_border_radius.toString().trim();
+            if (!sRadius.endsWith('px') && !sRadius.endsWith('rem') && !sRadius.endsWith('%')) {
+                sRadius = `${sRadius}px`;
+            }
+            root.style.setProperty('--sidebar-selected-radius', sRadius);
+        }
+    
 
         // Navigation bar customization
         if (theme.navbar_color) {

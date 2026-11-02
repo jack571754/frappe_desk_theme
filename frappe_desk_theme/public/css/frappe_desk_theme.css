@@ -730,11 +730,11 @@ body, button, input, select, textarea, .form-control, .grid-row, .tree-node, .st
 .sidebar-section .selected,
 .body-sidebar .active,
 .body-sidebar .selected {
-    background-color: var(--btn-primary-bg, #0052D9) !important;
-    border-radius: 6px !important;
+    background-color: var(--sidebar-selected-bg, #415165) !important;
+    border-radius: var(--sidebar-selected-radius, 8px) !important;
     transition: all 0.15s ease-in-out !important;
     border: none !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
 }
 
 /* 选中激活项文字、标签与图标颜色统一为高对比色 var(--btn-primary-color, #FFFFFF) */
@@ -770,9 +770,9 @@ body, button, input, select, textarea, .form-control, .grid-row, .tree-node, .st
 .sidebar-item-container.selected p,
 .sidebar-item-container.active div,
 .sidebar-item-container.selected div {
-    color: var(--btn-primary-color, #FFFFFF) !important;
-    fill: var(--btn-primary-color, #FFFFFF) !important;
-    stroke: var(--btn-primary-color, #FFFFFF) !important;
+    color: var(--sidebar-selected-text-color, #FFFFFF) !important;
+    fill: var(--sidebar-selected-text-color, #FFFFFF) !important;
+    stroke: var(--sidebar-selected-text-color, #FFFFFF) !important;
     font-weight: 600 !important;
 }
 
@@ -782,8 +782,8 @@ body, button, input, select, textarea, .form-control, .grid-row, .tree-node, .st
 .standard-sidebar-item.selected .sidebar-item-icon svg,
 .desk-sidebar .active .sidebar-item-icon svg,
 .desk-sidebar .selected .sidebar-item-icon svg {
-    stroke: var(--btn-primary-color, #FFFFFF) !important;
-    fill: var(--btn-primary-color, #FFFFFF) !important;
+    stroke: var(--sidebar-selected-text-color, #FFFFFF) !important;
+    fill: var(--sidebar-selected-text-color, #FFFFFF) !important;
 }
 
 /* 5. 现代化卡片与弹窗微阴影与圆角 */
@@ -843,3 +843,928 @@ body[data-route^="desk/"] .layout-main-section {
 
 
 
+
+
+
+/* ========================================
+   ENHANCED THEME BOUNDARIES & COMPONENT STYLING (ALL-THEME UNSLOP PASS)
+   ======================================== */
+
+/* ----------------------------------------------------
+   1. 侧边栏头部应用名称与下拉图标高对比度 (Snippet 1)
+   ---------------------------------------------------- */
+.sidebar-header,
+.shell-header,
+.body-sidebar .sidebar-header,
+.body-sidebar .shell-header {
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 14px !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+.sidebar-header .title-container,
+.shell-header .title-container {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.sidebar-header .header-title,
+.sidebar-header .sidebar-item-label,
+.sidebar-header .sidebar-item-label.header-title,
+.shell-header .header-title,
+.shell-header .sidebar-item-label,
+.shell-header .sidebar-item-label.header-title,
+.body-sidebar .sidebar-header .header-title,
+.body-sidebar .sidebar-header .sidebar-item-label,
+.body-sidebar .sidebar-header .sidebar-item-label.header-title,
+.body-sidebar .shell-header .header-title,
+.body-sidebar .shell-header .sidebar-item-label,
+.body-sidebar .shell-header .sidebar-item-label.header-title,
+.body-sidebar .shell-header .title-container .sidebar-item-label,
+.body-sidebar .sidebar-header .title-container .sidebar-item-label {
+    color: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1.2 !important;
+    opacity: 1 !important;
+    display: block !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+.sidebar-header .header-logo,
+.shell-header .header-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.sidebar-header .drop-icon,
+.shell-header .drop-icon,
+.body-sidebar .sidebar-header .drop-icon,
+.body-sidebar .shell-header .drop-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    opacity: 0.85 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.sidebar-header .drop-icon svg,
+.shell-header .drop-icon svg,
+.body-sidebar .sidebar-header .drop-icon svg,
+.body-sidebar .shell-header .drop-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+    color: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    stroke: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    stroke-width: 2px !important;
+    fill: none !important;
+    display: block !important;
+}
+
+.sidebar-header .drop-icon svg *,
+.shell-header .drop-icon svg *,
+.body-sidebar .sidebar-header .drop-icon svg *,
+.body-sidebar .shell-header .drop-icon svg * {
+    color: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    stroke: var(--sidebar-header-color, var(--sidebar-text-color, #FFFFFF)) !important;
+    stroke-width: 2px !important;
+    fill: none !important;
+}
+
+.sidebar-header:hover .header-title,
+.shell-header:hover .header-title {
+    opacity: 1 !important;
+}
+
+.sidebar-header:hover .drop-icon svg,
+.shell-header:hover .drop-icon svg {
+    opacity: 1 !important;
+    stroke-width: 2.2px !important;
+}
+
+/* 侧边栏底部用户信息栏 (用户姓名与邮箱) */
+.body-sidebar-bottom,
+.body-sidebar-bottom .dropdown-navbar-user,
+.body-sidebar-bottom .sidebar-user-button,
+.body-sidebar-bottom .sidebar-user-button * {
+    color: var(--sidebar-user-color, var(--sidebar-text-color, #FFFFFF)) !important;
+}
+
+.body-sidebar-bottom .sidebar-user-button {
+    padding: 6px 8px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.body-sidebar-bottom .sidebar-user-button:hover,
+.body-sidebar-bottom .dropdown-navbar-user:hover {
+    background-color: var(--sidebar-hover-bg, rgba(255, 255, 255, 0.08)) !important;
+}
+
+.body-sidebar-bottom .sidebar-user-button .user-email,
+.body-sidebar-bottom .sidebar-user-button .sub-heading {
+    opacity: 0.75 !important;
+    font-size: 11px !important;
+}
+
+/* 侧边栏分组小节标题 */
+.body-sidebar .section-break,
+.body-sidebar .section-break .sidebar-item-label {
+    color: var(--sidebar-text-color, #86909C) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    opacity: 0.85 !important;
+}
+
+/* ----------------------------------------------------
+   2. 页面顶栏水平导航与上一份/下一份文档按钮 (Snippet 2)
+   ---------------------------------------------------- */
+.page-head {
+    background-color: var(--content-bg, #FFFFFF) !important;
+    border-bottom: 1px solid var(--section-divider-color, #EBEEF5) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+.page-head .title-text {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--content-text-color, #1D2129) !important;
+}
+
+.page-head .ellipsis {
+    color: var(--content-text-color, #1D2129) !important;
+}
+
+/* 上一份文档 / 下一份文档按钮组 */
+.page-icon-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.page-icon-group .btn.icon-btn,
+.page-icon-group .prev-doc,
+.page-icon-group .next-doc,
+.page-actions .btn.prev-doc,
+.page-actions .btn.next-doc,
+.prev-doc,
+.next-doc {
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    background-color: var(--btn-secondary-bg, #F0F2F5) !important;
+    border: 1px solid var(--section-divider-color, #E5E6EB) !important;
+    color: var(--content-text-color, #1D2129) !important;
+    --icon-stroke: var(--content-text-color, #1D2129) !important;
+    --icon-fill: none !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+.page-icon-group .prev-doc:hover,
+.page-icon-group .next-doc:hover,
+.page-actions .btn.prev-doc:hover,
+.page-actions .btn.next-doc:hover,
+.prev-doc:hover,
+.next-doc:hover {
+    background-color: var(--btn-secondary-hover-bg, #E4E7ED) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+    color: var(--btn-primary-bg, #0066CC) !important;
+    --icon-stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.page-icon-group .prev-doc svg,
+.page-icon-group .next-doc svg,
+.page-actions .btn.prev-doc svg,
+.page-actions .btn.next-doc svg,
+.prev-doc svg,
+.next-doc svg {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    stroke: var(--content-text-color, #1D2129) !important;
+    --icon-stroke: var(--content-text-color, #1D2129) !important;
+    stroke-width: 2px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    fill: none !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.page-icon-group .prev-doc svg *,
+.page-icon-group .next-doc svg *,
+.page-actions .btn.prev-doc svg *,
+.page-actions .btn.next-doc svg *,
+.prev-doc svg *,
+.next-doc svg * {
+    stroke: var(--content-text-color, #1D2129) !important;
+    stroke-width: 2px !important;
+    fill: none !important;
+}
+
+.page-icon-group .prev-doc:hover svg,
+.page-icon-group .next-doc:hover svg,
+.prev-doc:hover svg,
+.next-doc:hover svg {
+    stroke: var(--btn-primary-bg, #0066CC) !important;
+    --icon-stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.page-icon-group .prev-doc:hover svg *,
+.page-icon-group .next-doc:hover svg *,
+.prev-doc:hover svg *,
+.next-doc:hover svg * {
+    stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+/* ----------------------------------------------------
+   3. 标题旁的编辑和打印按钮 (Snippet 3)
+   ---------------------------------------------------- */
+.form-stats-likes {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.form-title-edit,
+.form-print,
+.form-stats-likes .like-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.form-title-edit .btn,
+.form-print .btn,
+.form-stats-likes .btn {
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    color: var(--content-text-color, #4E5969) !important;
+    --icon-stroke: var(--content-text-color, #4E5969) !important;
+    --icon-fill: none !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.form-title-edit .btn:hover,
+.form-print .btn:hover {
+    background-color: var(--btn-secondary-bg, #F0F2F5) !important;
+    border-color: var(--section-divider-color, #E5E6EB) !important;
+    color: var(--btn-primary-bg, #0066CC) !important;
+    --icon-stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.form-title-edit svg,
+.form-print svg {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    display: block !important;
+    stroke: var(--content-text-color, #4E5969) !important;
+    --icon-stroke: var(--content-text-color, #4E5969) !important;
+    stroke-width: 1.75px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    fill: none !important;
+    opacity: 0.85 !important;
+    visibility: visible !important;
+}
+
+.form-title-edit svg *,
+.form-print svg * {
+    stroke: var(--content-text-color, #4E5969) !important;
+    stroke-width: 1.75px !important;
+    fill: none !important;
+}
+
+.form-title-edit .btn:hover svg,
+.form-print .btn:hover svg {
+    opacity: 1 !important;
+    stroke: var(--btn-primary-bg, #0066CC) !important;
+    --icon-stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.form-title-edit .btn:hover svg *,
+.form-print .btn:hover svg * {
+    stroke: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.form-stats-likes .like-icon {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: var(--content-text-color, #86909C) !important;
+    stroke-width: 1.75px !important;
+    fill: none !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.form-stats-likes .like-icon:hover {
+    stroke: #FF4D4F !important;
+}
+
+.form-stats-likes .liked .like-icon {
+    stroke: #FF4D4F !important;
+    fill: #FF4D4F !important;
+}
+
+/* ----------------------------------------------------
+   4. 表单与控件规范 (Color Field Swatch & Scoped Inputs)
+   ---------------------------------------------------- */
+.form-layout .form-section-title,
+.form-layout .section-head {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px !important;
+    color: var(--section-header-color, var(--btn-primary-bg, #0066CC)) !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 1.5px solid var(--section-divider-color, #EBEEF5) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.form-layout .frappe-control:not([data-fieldtype="Color"]):not([data-fieldtype="Check"]):not([data-fieldtype="Rating"]):not([data-fieldtype="Signature"]) input.form-control:not(.column-width):not(.sticky-column):not(.layout-column-width),
+.form-layout .frappe-control:not([data-fieldtype="Color"]):not([data-fieldtype="Check"]) select.form-control,
+.form-layout .frappe-control textarea.form-control {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 6px 12px !important;
+    border-radius: var(--input-border-radius, 6px) !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+    background-color: var(--input-bg, #FFFFFF) !important;
+    color: var(--input-color, #1D2129) !important;
+    font-size: 13px !important;
+    line-height: 22px !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: none !important;
+}
+
+.form-layout .frappe-control textarea.form-control {
+    height: auto !important;
+    min-height: 72px !important;
+}
+
+.form-layout .frappe-control input.form-control:focus,
+.form-layout .frappe-control select.form-control:focus,
+.form-layout .frappe-control textarea.form-control:focus {
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.15) !important;
+    background-color: #FFFFFF !important;
+}
+
+/* 颜色选择器：色块在左侧，输入框文字自然内边距38px，严格居中对齐 */
+.frappe-control[data-fieldtype="Color"] {
+    position: relative !important;
+}
+
+.frappe-control[data-fieldtype="Color"] .control-input,
+.frappe-control[data-fieldtype="Color"] .control-input-wrapper,
+.control-input:has(.selected-color),
+.control-input:has([data-fieldtype="Color"]) {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.frappe-control[data-fieldtype="Color"] input.form-control,
+.form-layout .frappe-control[data-fieldtype="Color"] input.form-control,
+input.form-control[data-fieldtype="Color"],
+.control-input:has(.selected-color) input.form-control {
+    padding-left: 38px !important;
+    padding-right: 12px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    line-height: 32px !important;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    border-radius: var(--input-border-radius, 6px) !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+    background-color: var(--input-bg, #FFFFFF) !important;
+    color: var(--input-color, #1D2129) !important;
+    box-sizing: border-box !important;
+}
+
+.frappe-control[data-fieldtype="Color"] .selected-color,
+.frappe-control[data-fieldtype="Color"] .color-box,
+.control-input > .selected-color,
+.selected-color {
+    position: absolute !important;
+    left: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+}
+
+/* ----------------------------------------------------
+   5. 列表视图筛选栏与操作对齐 (List View Filter Bar)
+   ---------------------------------------------------- */
+.standard-filter-section,
+.filter-section,
+.page-form,
+.list-page-form {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+.standard-filter-section .form-group,
+.filter-section .form-group,
+.page-form .form-group {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.standard-filter-section input.form-control,
+.filter-section input.form-control,
+.page-form input.form-control {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    line-height: 22px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+    background-color: var(--input-bg, #FFFFFF) !important;
+    color: var(--input-color, #1D2129) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+.standard-filter-section .match-type-dropdown-btn,
+.standard-filter-section .btn,
+.filter-section .btn {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--section-divider-color, #DCDFE6) !important;
+    background-color: var(--btn-secondary-bg, #F0F2F5) !important;
+    color: var(--btn-secondary-color, #1D2129) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+.filter-selector,
+.sort-selector {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.filter-button,
+.filter-x-button,
+.sort-selector-button,
+.btn-order,
+.filter-toggle {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--section-divider-color, #DCDFE6) !important;
+    background-color: var(--btn-secondary-bg, #F0F2F5) !important;
+    color: var(--btn-secondary-color, #1D2129) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+    margin: 0 !important;
+}
+
+.filter-button:hover,
+.sort-selector-button:hover,
+.btn-order:hover,
+.filter-toggle:hover {
+    background-color: var(--btn-secondary-hover-bg, #E4E7ED) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+    color: var(--btn-primary-bg, #0066CC) !important;
+}
+
+/* 顶栏操作区按钮统一高度与居中对齐 */
+.page-head .page-actions,
+.page-head .page-actions .standard-actions,
+.page-head .page-actions .custom-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.page-head .page-actions .btn.icon-btn,
+.page-head .page-actions .btn-default.icon-btn,
+.page-head .standard-actions .btn.icon-btn {
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+}
+
+/* 列表表头及齿轮设置按钮对齐 */
+.list-row-head,
+.list-header {
+    background-color: var(--table-head-bg, #F7F8FA) !important;
+    border-bottom: 1px solid var(--section-divider-color, #EBEEF5) !important;
+    color: var(--table-head-color, #4E5969) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    align-items: center !important;
+}
+
+.list-row-head .list-header-settings,
+.list-header-settings,
+.list-row-head .btn-reset {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--input-label-color, #86909C) !important;
+    cursor: pointer !important;
+}
+
+.list-header-settings svg,
+.list-row-head .list-header-settings svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+/* ----------------------------------------------------
+   6. 按钮主次层级规范 (Button Hierarchy)
+   ---------------------------------------------------- */
+.page-head .btn-primary,
+.page-actions .btn-primary,
+.btn-primary {
+    background-color: var(--btn-primary-bg, #0066CC) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+    border-radius: 6px !important;
+    color: var(--btn-primary-color, #FFFFFF) !important;
+    font-weight: 500 !important;
+    padding: 5px 16px !important;
+    box-shadow: 0 2px 4px rgba(0, 102, 204, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+.page-head .btn-primary:hover,
+.page-actions .btn-primary:hover,
+.btn-primary:hover {
+    background-color: var(--btn-primary-hover-bg, #0052A3) !important;
+    border-color: var(--btn-primary-hover-bg, #0052A3) !important;
+    color: var(--btn-primary-hover-color, #FFFFFF) !important;
+    box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3) !important;
+}
+
+.page-actions .btn-secondary:not(.icon-btn),
+.page-actions .btn-default:not(.icon-btn),
+.btn-secondary:not(.icon-btn),
+.btn-default:not(.icon-btn) {
+    background-color: var(--btn-secondary-bg, #F0F2F5) !important;
+    border: 1px solid var(--section-divider-color, #DCDFE6) !important;
+    color: var(--btn-secondary-color, #1D2129) !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    padding: 5px 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+.page-actions .btn-secondary:not(.icon-btn):hover,
+.page-actions .btn-default:not(.icon-btn):hover,
+.btn-secondary:not(.icon-btn):hover,
+.btn-default:not(.icon-btn):hover {
+    background-color: var(--btn-secondary-hover-bg, #E4E7ED) !important;
+    color: var(--btn-secondary-hover-color, var(--btn-primary-bg, #0066CC)) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+}
+
+/* ----------------------------------------------------
+   7. 列设置 (Configure Columns Modal - Snippet 4) 严格单行对齐
+   ---------------------------------------------------- */
+.modal .fields_order,
+.fields_order.form-control,
+.fields_order {
+    display: flex !important;
+    align-items: center !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 6px !important;
+    background-color: var(--content-bg, #FFFFFF) !important;
+    border: 1px solid var(--section-divider-color, #E5E6EB) !important;
+    box-sizing: border-box !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+.modal .fields_order:hover,
+.fields_order:hover {
+    background-color: var(--btn-secondary-bg, #FAFAFA) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+}
+
+.modal .fields_order .row,
+.fields_order .row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 强力重置全部子列内联 padding 与 margin，实现同一基准线居中对齐 */
+.modal .fields_order .row > [class*="col-"],
+.fields_order .row > [class*="col-"] {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 1. 拖拽把手图标列 (col-1) */
+.modal .fields_order .row > .col-1:first-child,
+.fields_order .row > .col-1:first-child {
+    flex: 0 0 8.333333% !important;
+    max-width: 8.333333% !important;
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.modal .fields_order .row > .col-1:first-child a,
+.fields_order .row > .col-1:first-child a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: grab !important;
+    color: var(--input-label-color, #86909C) !important;
+    line-height: 1 !important;
+}
+
+.modal .fields_order .row > .col-1:first-child a svg,
+.fields_order .row > .col-1:first-child a svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+    display: block !important;
+}
+
+/* 2. 字段名字列 (col-5) */
+.modal .fields_order .row > .col-5,
+.fields_order .row > .col-5 {
+    flex: 0 0 41.666667% !important;
+    max-width: 41.666667% !important;
+    justify-content: flex-start !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--content-text-color, #1D2129) !important;
+    line-height: 1 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* 3. 列宽输入框列 (col-3) */
+.modal .fields_order .row > .col-3,
+.fields_order .row > .col-3 {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.modal .fields_order input.column-width,
+.fields_order input.column-width,
+input.form-control.column-width,
+.form-layout .fields_order input.column-width {
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    width: 72px !important;
+    max-width: 72px !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 22px !important;
+    text-align: center !important;
+    border-radius: 4px !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+    background-color: var(--input-bg, #F8F9FA) !important;
+    color: var(--input-color, #1D2129) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.modal .fields_order input.column-width:focus,
+.fields_order input.column-width:focus,
+input.form-control.column-width:focus {
+    background-color: var(--content-bg, #FFFFFF) !important;
+    border-color: var(--btn-primary-bg, #0066CC) !important;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.15) !important;
+}
+
+/* 4. 置顶复选框列 (col-2) */
+.modal .fields_order .row > .col-2.sticky-col-container,
+.fields_order .row > .col-2.sticky-col-container {
+    flex: 0 0 16.666667% !important;
+    max-width: 16.666667% !important;
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.modal .fields_order input[type="checkbox"].sticky-column,
+.fields_order input[type="checkbox"].sticky-column,
+.fields_order input.sticky-column,
+input.form-control.sticky-column,
+input[type="checkbox"].sticky-column,
+.form-layout .fields_order input.sticky-column {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    max-width: 16px !important;
+    min-height: 16px !important;
+    max-height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    accent-color: var(--btn-primary-bg, #0066CC) !important;
+    border-radius: 3px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-shadow: none !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+}
+
+/* 5. 删除垃圾桶图标列 (col-1) */
+.modal .fields_order .row > .col-1:last-child,
+.fields_order .row > .col-1:last-child {
+    flex: 0 0 8.333333% !important;
+    max-width: 8.333333% !important;
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.modal .fields_order .row > .col-1:last-child a,
+.fields_order .row > .col-1:last-child a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 4px !important;
+    color: var(--input-label-color, #86909C) !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    line-height: 1 !important;
+}
+
+.modal .fields_order .row > .col-1:last-child a svg,
+.fields_order .row > .col-1:last-child a svg {
+    width: 13px !important;
+    height: 13px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+    display: block !important;
+}
+
+.modal .fields_order .row > .col-1:last-child a:hover,
+.fields_order .row > .col-1:last-child a:hover {
+    background-color: rgba(255, 77, 79, 0.1) !important;
+    color: #FF4D4F !important;
+}
+
+.modal .fields_order .row > .col-1:last-child a:hover svg,
+.fields_order .row > .col-1:last-child a:hover svg {
+    stroke: #FF4D4F !important;
+}
+
+/* 弹窗列设置标题栏 (字段名 / 列宽 / 置顶) */
+.modal-body .form-group > .row:first-child {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 10px !important;
+    margin-bottom: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--input-label-color, #4E5969) !important;
+}
+
+.modal-body .form-group > .row:first-child .col-3,
+.modal-body .form-group > .row:first-child .col-2 {
+    text-align: center !important;
+    padding: 0 !important;
+}
+
+.modal-body .form-group > .row:first-child .col-5 {
+    padding-left: 6px !important;
+}
+
+.modal-body .add-new-fields {
+    color: var(--btn-primary-bg, #0066CC) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 0 !important;
+    margin-top: 6px !important;
+    cursor: pointer !important;
+}
+
+.modal-body .add-new-fields:hover {
+    text-decoration: underline !important;
+    color: var(--btn-primary-hover-bg, #0052A3) !important;
+}
+
+.layout-column-width {
+    height: 24px !important;
+    border-radius: 4px !important;
+    border: 1px solid var(--input-border, #DCDFE6) !important;
+    background-color: var(--input-bg, #F8F9FA) !important;
+    color: var(--input-color, #1D2129) !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+}

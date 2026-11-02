@@ -11,15 +11,14 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "frappe_desk_theme",
-# 		"logo": "/assets/frappe_desk_theme/logo.png",
-# 		"title": "Frappe Desk Theme",
-# 		"route": "/frappe_desk_theme",
-# 		"has_permission": "frappe_desk_theme.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "frappe_desk_theme",
+		"logo": "/assets/frappe/images/frappe-framework-logo.svg",
+		"title": "工作台主题",
+		"route": "/desk/frappe-desk-theme/desk-theme",
+	}
+]
 
 # Includes in <head>
 # ------------------
