@@ -98,24 +98,25 @@
   "sticky_footer",
   "column_break_footer",
   "footer_powered_by",
-  "footer_text_color"
+  "footer_text_color",
+  "previous_theme"
  ],
  "fields": [
   {
    "fieldname": "preset_theme_tab",
    "fieldtype": "Tab Break",
-   "label": "预设主题库"
+   "label": "主题方案"
   },
   {
    "fieldname": "preset_theme_section",
    "fieldtype": "Section Break",
-   "label": "中国主流 CRM & ERP 预设主题方案"
+   "label": "选择主题方案"
   },
   {
    "default": "Custom",
    "fieldname": "preset_theme",
    "fieldtype": "Select",
-   "label": "预设主题方案",
+   "label": "主题方案",
    "options": "Custom\nBulk Trade (大宗商务板岩深蓝胶囊风 - 参考图2)\nTech Blue (经典商务蓝 - 纷享销客/销售易风)\nFeishu Light (极简飞书风 - 飞书/钉钉纯白高雅)\nChinese Red (尊贵中国红 - 国企/政企/大型制造)\nEmerald Green (翡翠智造绿 - 用友/鼎捷 ERP 风)\nObsidian Gold (曜石黑金 - 字节/高定品牌风)\nPurple Tech (紫金未来 - AI/大模型科技风)\nTeal Harmony (青翠和弦 - 医药/医疗/新能源)\nDark Mode (高级暗黑夜色 - 护眼极客模式)"
   },
   {
@@ -130,12 +131,12 @@
   {
    "fieldname": "navbar_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "navbar_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "column_break_jevx",
@@ -144,17 +145,17 @@
   {
    "fieldname": "primary_button_section",
    "fieldtype": "Section Break",
-   "label": "Primary Button"
+   "label": "主要按钮"
   },
   {
    "fieldname": "button_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "button_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "column_break_soto",
@@ -163,7 +164,7 @@
   {
    "fieldname": "login_button_background_color",
    "fieldtype": "Color",
-   "label": "Button Background Color"
+   "label": "按钮背景颜色"
   },
   {
    "fieldname": "login_page_section",
@@ -172,7 +173,7 @@
   {
    "fieldname": "login_button_text_color",
    "fieldtype": "Color",
-   "label": "Button Text Color"
+   "label": "按钮文字颜色"
   },
   {
    "fieldname": "column_break_umnl",
@@ -181,78 +182,78 @@
   {
    "fieldname": "button_hover_text_color",
    "fieldtype": "Color",
-   "label": "Hover Text Color"
+   "label": "悬停文字颜色"
   },
   {
    "fieldname": "button_hover_background_color",
    "fieldtype": "Color",
-   "label": "Hover Background Color"
+   "label": "悬停背景颜色"
   },
   {
    "fieldname": "page_background_type",
    "fieldtype": "Select",
-   "label": "Page Background Type",
+   "label": "页面背景类型",
    "options": "\nColor\nImage\nCarousel"
   },
   {
    "depends_on": "eval:doc.page_background_type == \"Color\"",
    "fieldname": "login_page_background_color",
    "fieldtype": "Color",
-   "label": "Page Background Color"
+   "label": "页面背景颜色"
   },
   {
    "depends_on": "eval:doc.page_background_type == \"Image\"",
    "fieldname": "login_page_background_image",
    "fieldtype": "Attach Image",
-   "label": "Page Background Image",
+   "label": "页面背景图片",
    "make_attachment_public": 1
   },
   {
    "default": "Default",
    "fieldname": "login_box_position",
    "fieldtype": "Select",
-   "label": "Login Box Position",
+   "label": "登录框位置",
    "options": "Default\nLeft\nRight"
   },
   {
    "fieldname": "login_page_button_hover_background_color",
    "fieldtype": "Color",
-   "label": "Button Hover Background Color"
+   "label": "按钮悬停背景颜色"
   },
   {
    "fieldname": "login_page_button_hover_text_color",
    "fieldtype": "Color",
-   "label": "Button Hover Text Color"
+   "label": "按钮悬停文字颜色"
   },
   {
    "fieldname": "page_heading_text_color",
    "fieldtype": "Color",
-   "label": "Heading Text Color"
+   "label": "标题文字颜色"
   },
   {
    "fieldname": "login_box_background_color",
    "fieldtype": "Color",
-   "label": "Box Background Color"
+   "label": "登录框背景颜色"
   },
   {
    "fieldname": "main_body_section",
    "fieldtype": "Section Break",
-   "label": "Main Body"
+   "label": "页面内容"
   },
   {
    "fieldname": "body_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "secondary_button_section",
    "fieldtype": "Section Break",
-   "label": "Secondary Button"
+   "label": "次要按钮"
   },
   {
    "fieldname": "secondary_button_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "column_break_mslv",
@@ -261,22 +262,22 @@
   {
    "fieldname": "secondary_button_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "secondary_button_hover_background_color",
    "fieldtype": "Color",
-   "label": "Hover Background Color"
+   "label": "悬停背景颜色"
   },
   {
    "fieldname": "secondary_button_hover_text_color",
    "fieldtype": "Color",
-   "label": "Hover Text Color"
+   "label": "悬停文字颜色"
   },
   {
    "fieldname": "main_body_content_box_background_color",
    "fieldtype": "Color",
-   "label": "Content Box Background Color"
+   "label": "内容区背景颜色"
   },
   {
    "fieldname": "column_break_ojdd",
@@ -289,22 +290,22 @@
   {
    "fieldname": "table_head_background_color",
    "fieldtype": "Color",
-   "label": "Head Background Color"
+   "label": "表头背景颜色"
   },
   {
    "fieldname": "table_body_background_color",
    "fieldtype": "Color",
-   "label": "Body Background Color"
+   "label": "表格背景颜色"
   },
   {
    "fieldname": "table_head_text_color",
    "fieldtype": "Color",
-   "label": "Head Text Color"
+   "label": "表头文字颜色"
   },
   {
    "fieldname": "table_body_text_color",
    "fieldtype": "Color",
-   "label": "Body Text Color"
+   "label": "表格文字颜色"
   },
   {
    "fieldname": "column_break_xskf",
@@ -313,27 +314,27 @@
   {
    "fieldname": "widgets_tab",
    "fieldtype": "Tab Break",
-   "label": "Widgets"
+   "label": "统计卡片"
   },
   {
    "fieldname": "number_card_section",
    "fieldtype": "Section Break",
-   "label": "Number Card"
+   "label": "统计卡片"
   },
   {
    "fieldname": "number_card_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "number_card_border_color",
    "fieldtype": "Color",
-   "label": "Border Color"
+   "label": "边框颜色"
   },
   {
    "fieldname": "number_card_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "column_break_swjv",
@@ -342,70 +343,70 @@
   {
    "fieldname": "login_page_tab",
    "fieldtype": "Tab Break",
-   "label": "Login Page"
+   "label": "登录页"
   },
   {
    "fieldname": "navbar_tab",
    "fieldtype": "Tab Break",
-   "label": "Navbar"
+   "label": "顶部导航"
   },
   {
    "fieldname": "buttons_tab",
    "fieldtype": "Tab Break",
-   "label": "Buttons"
+   "label": "操作按钮"
   },
   {
    "fieldname": "body_tab",
    "fieldtype": "Tab Break",
-   "label": "Body"
+   "label": "页面与侧栏"
   },
   {
    "fieldname": "table_tab",
    "fieldtype": "Tab Break",
-   "label": "Table"
+   "label": "列表与表格"
   },
   {
    "default": "0",
    "fieldname": "hide_help_button",
    "fieldtype": "Check",
-   "label": "Hide Help Button"
+   "label": "隐藏帮助入口"
   },
   {
    "default": "0",
    "fieldname": "table_hide_like_comment_section",
    "fieldtype": "Check",
-   "label": "Hide Like Comment Section"
+   "label": "隐藏点赞与评论"
   },
   {
    "default": "0",
    "fieldname": "disable_card_view_on_mobile_view",
    "fieldtype": "Check",
-   "label": "Disable card view on mobile view"
+   "label": "移动端使用表格布局"
   },
   {
    "fieldname": "input_tab",
    "fieldtype": "Tab Break",
-   "label": "Input"
+   "label": "表单控件"
   },
   {
    "fieldname": "input_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "input_border_color",
    "fieldtype": "Color",
-   "label": "Border Color"
+   "label": "边框颜色"
   },
   {
    "fieldname": "input_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "input_label_color",
    "fieldtype": "Color",
-   "label": "Label Color"
+   "label": "标签颜色"
   },
   {
    "fieldname": "column_break_pdaj",
@@ -415,26 +416,26 @@
    "default": "0",
    "fieldname": "is_app_details_inside_the_box",
    "fieldtype": "Check",
-   "label": "Is App Logo Inside The Box"
+   "label": "在登录框内显示应用信息"
   },
   {
    "description": "Warning:This field accepts 30 characters only",
    "fieldname": "login_page_title",
    "fieldtype": "Data",
-   "label": "Login Page Title",
+   "label": "登录页标题",
    "length": 30
   },
   {
    "default": "0",
    "fieldname": "hide_side_bar",
    "fieldtype": "Check",
-   "label": "Collapse Left Side Bar"
+   "label": "默认收起侧栏"
   },
   {
    "description": "Hide search box for user roles",
    "fieldname": "hide_search",
    "fieldtype": "Table MultiSelect",
-   "label": "Hide Search",
+   "label": "隐藏搜索的角色",
    "options": "Has Role"
   },
   {
@@ -442,32 +443,32 @@
    "depends_on": "eval:doc.disable_card_view_on_mobile_view == 0",
    "fieldname": "disable_flex_card_content_on_mobile_view",
    "fieldtype": "Check",
-   "label": "Disable flex card content on mobile view"
+   "label": "移动端禁用弹性卡片布局"
   },
   {
    "fieldname": "main_body_content_box_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "sidebar_section",
    "fieldtype": "Section Break",
-   "label": "Sidebar"
+   "label": "侧栏"
   },
   {
    "fieldname": "sidebar_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "sidebar_hover_background_color",
    "fieldtype": "Color",
-   "label": "Hover Background Color"
+   "label": "悬停背景颜色"
   },
   {
    "fieldname": "sidebar_selected_background_color",
    "fieldtype": "Color",
-   "label": "Selected Background Color"
+   "label": "选中背景颜色"
   },
   {
    "fieldname": "column_break_wdml",
@@ -476,54 +477,54 @@
   {
    "fieldname": "sidebar_text_color",
    "fieldtype": "Color",
-   "label": "Sidebar Text Color"
+   "label": "侧栏文字颜色"
   },
   {
    "fieldname": "sidebar_hover_text_color",
    "fieldtype": "Color",
-   "label": "Hover Text Color"
+   "label": "悬停文字颜色"
   },
   {
    "fieldname": "sidebar_selected_text_color",
    "fieldtype": "Color",
-   "label": "Selected Text Color"
+   "label": "选中文字颜色"
   },
   {
    "default": "0",
    "fieldname": "hide_app_switcher",
    "fieldtype": "Check",
-   "label": "Hide App Switcher"
+   "label": "隐藏应用切换入口"
   },
   {
    "depends_on": "eval:doc.hide_app_switcher == 1",
    "description": "Select default app when app switcher is hidden.",
    "fieldname": "default_app",
    "fieldtype": "Select",
-   "label": "Default App",
+   "label": "默认进入应用",
    "mandatory_depends_on": "eval:doc.hide_app_switcher == 1"
   },
   {
    "fieldname": "footer_tab",
    "fieldtype": "Tab Break",
-   "label": "Footer"
+   "label": "页脚设置"
   },
   {
    "fieldname": "footer_section",
    "fieldtype": "Section Break",
-   "label": "Footer Settings"
+   "label": "页脚设置"
   },
   {
    "description": "Copyright text to display in footer",
    "fieldname": "copyright_text",
    "fieldtype": "Data",
-   "label": "Copyright Text"
+   "label": "版权文字"
   },
   {
    "default": "0",
    "description": "Makes footer stick to bottom of screen",
    "fieldname": "sticky_footer",
    "fieldtype": "Check",
-   "label": "Sticky Footer"
+   "label": "固定页脚"
   },
   {
    "fieldname": "column_break_footer",
@@ -533,13 +534,13 @@
    "description": "Custom powered by text for footer",
    "fieldname": "footer_powered_by",
    "fieldtype": "Data",
-   "label": "Footer \"Powered By\""
+   "label": "技术支持文字"
   },
   {
    "depends_on": "eval:doc.page_background_type==\"Carousel\"",
    "fieldname": "carousel_images",
    "fieldtype": "Table",
-   "label": "Carousel Images",
+   "label": "轮播图片",
    "mandatory_depends_on": "eval:doc.page_background_type==\"Carousel\"",
    "options": "Desk Theme Carousel Images"
   },
@@ -548,47 +549,55 @@
    "depends_on": "eval:doc.page_background_type==\"Carousel\"",
    "fieldname": "allow_manual_navigation",
    "fieldtype": "Check",
-   "label": "Allow Manual Navigation"
+   "label": "允许手动切换轮播图片"
   },
   {
    "fieldname": "footer_background_color",
    "fieldtype": "Color",
-   "label": "Background Color"
+   "label": "背景颜色"
   },
   {
    "fieldname": "footer_text_color",
    "fieldtype": "Color",
-   "label": "Text Color"
+   "label": "文字颜色"
   },
   {
    "fieldname": "input_border_radius",
    "fieldtype": "Data",
-   "label": "Input Border Radius"
+   "label": "输入框圆角"
   },
   {
    "fieldname": "input_readonly_background_color",
    "fieldtype": "Color",
-   "label": "Readonly Input Background Color"
+   "label": "只读字段背景色"
   },
   {
    "fieldname": "section_header_text_color",
    "fieldtype": "Color",
-   "label": "Section Header Text Color"
+   "label": "分区标题颜色"
   },
   {
    "fieldname": "section_divider_color",
    "fieldtype": "Color",
-   "label": "Section Divider Color"
+   "label": "分区分隔线颜色"
   },
   {
    "fieldname": "tab_active_color",
    "fieldtype": "Color",
-   "label": "Tab Active Color"
+   "label": "页签选中颜色"
   },
   {
    "fieldname": "sidebar_selected_border_radius",
    "fieldtype": "Data",
-   "label": "Sidebar Selected Border Radius"
+   "label": "侧栏选中项圆角"
+  },
+  {
+   "fieldname": "previous_theme",
+   "fieldtype": "Long Text",
+   "label": "上一版主题配置",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,

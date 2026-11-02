@@ -19,6 +19,116 @@
     --page-max-width: 100% !important;
 }
 
+/* 国内企业后台的个人密度：只作用于 Desk，打印与独立业务应用保持原样。 */
+@media screen {
+    html[data-desk-density] {
+        --desk-density-control-height: 34px;
+        --desk-row-height: 38px;
+        --desk-field-gap: 12px;
+    }
+    html[data-desk-density="comfortable"] {
+        --desk-density-control-height: 40px;
+        --desk-row-height: 44px;
+        --desk-field-gap: 16px;
+    }
+    html[data-desk-density="compact"] {
+        --desk-density-control-height: 30px;
+        --desk-row-height: 32px;
+        --desk-field-gap: 8px;
+    }
+    html[data-desk-density] .form-layout .frappe-control:not(.grid-body .frappe-control) {
+        margin-bottom: var(--desk-field-gap);
+    }
+    html[data-desk-density] .form-layout :is(input, select).form-control:not(.grid-body .form-control) {
+        --desk-control-height: var(--desk-density-control-height);
+        --desk-control-padding: 4px 12px;
+        --desk-control-line-height: 20px;
+        min-height: var(--desk-control-height);
+        height: auto;
+        border-radius: min(var(--input-border-radius, 6px), 8px);
+    }
+    html[data-desk-density] .list-row-container > .list-row {
+        min-height: var(--desk-row-height);
+        height: auto;
+    }
+    html[data-desk-density] :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--btn-primary-bg, #1668dc);
+        outline-offset: 2px;
+    }
+    html[data-desk-density] .frappe-control .control-value.like-disabled-input {
+        background: var(--input-readonly-bg, #f2f3f5);
+        border: 1px solid var(--section-divider-color, #dcdfe6);
+        color: var(--content-text-color, #303133);
+    }
+    html[data-desk-density] .frappe-control .form-control:disabled {
+        cursor: not-allowed;
+        opacity: 0.75;
+        --input-bg: var(--input-readonly-bg, #f2f3f5);
+        background: var(--input-readonly-bg, #f2f3f5);
+    }
+    html[data-desk-density] .frappe-control.has-error :is(input, select, textarea).form-control {
+        --desk-field-border: var(--red-500, #d03030);
+        border-color: var(--red-500, #d03030);
+        border-style: solid;
+        border-width: 2px;
+    }
+    html[data-desk-density] .frappe-control.has-error .control-label {
+        color: var(--red-600, #b42318);
+        font-weight: 600;
+    }
+}
+
+/* 设置页提供清晰的全站配置与个人偏好分区。 */
+.desk-theme-guide p, .desk-theme-personal > span {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 12px;
+}
+.desk-theme-status {
+    min-height: 30px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--btn-primary-bg, #1668dc);
+    background: var(--control-bg);
+    font-size: 12px;
+}
+.desk-theme-status[data-preview="true"] { font-weight: 600; }
+.desk-theme-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    max-width: 1120px;
+    gap: 12px;
+}
+.desk-theme-preset {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 14px;
+    color: var(--text-color);
+    background: var(--fg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.desk-theme-preset:hover, .desk-theme-preset.is-selected {
+    border-color: var(--btn-primary-bg, #1668dc);
+}
+.desk-theme-preset.is-selected { outline: 1px solid var(--btn-primary-bg, #1668dc); }
+.desk-theme-preset-title { display: flex; justify-content: space-between; width: 100%; font-weight: 600; }
+.desk-theme-preset-state { font-size: 11px; margin-left: 8px; color: var(--text-muted); white-space: nowrap; }
+.desk-theme-preset-desc { font-size: 12px; color: var(--text-muted); margin: 8px 0 12px; line-height: 1.6; }
+.desk-theme-swatches { display: flex; height: 18px; width: 100%; margin-top: auto; border: 1px solid var(--border-color); border-radius: 3px; overflow: hidden; }
+.desk-theme-swatches i { flex: 1; }
+.desk-theme-personal { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.desk-theme-personal label { display: block; font-weight: 600; }
+.desk-theme-personal select { max-width: 200px; margin: 8px 0; }
+.desk-theme-busy .custom-actions button, .desk-theme-busy .desk-theme-presets { pointer-events: none; opacity: 0.7; }
+.desk-theme-settings button:disabled { cursor: wait; }
+@media (prefers-reduced-motion: reduce) {
+    html[data-desk-density] .desk-theme-settings * { transition: none; animation: none; }
+}
+
 /* ========================================
    LOGIN PAGE STYLING
    ======================================== */
@@ -1222,15 +1332,15 @@ body[data-route^="desk/"] .layout-main-section {
 .form-layout .frappe-control:not([data-fieldtype="Color"]):not([data-fieldtype="Check"]):not([data-fieldtype="Rating"]):not([data-fieldtype="Signature"]) input.form-control:not(.column-width):not(.sticky-column):not(.layout-column-width),
 .form-layout .frappe-control:not([data-fieldtype="Color"]):not([data-fieldtype="Check"]) select.form-control,
 .form-layout .frappe-control textarea.form-control {
-    height: 34px !important;
-    min-height: 34px !important;
-    padding: 6px 12px !important;
+    height: var(--desk-control-height, 34px) !important;
+    min-height: var(--desk-control-height, 34px) !important;
+    padding: var(--desk-control-padding, 6px 12px) !important;
     border-radius: var(--input-border-radius, 6px) !important;
-    border: 1px solid var(--input-border, #DCDFE6) !important;
+    border: 1px solid var(--desk-field-border, var(--input-border, #DCDFE6)) !important;
     background-color: var(--input-bg, #FFFFFF) !important;
     color: var(--input-color, #1D2129) !important;
     font-size: 13px !important;
-    line-height: 22px !important;
+    line-height: var(--desk-control-line-height, 22px) !important;
     box-sizing: border-box !important;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
     box-shadow: none !important;
@@ -1244,7 +1354,7 @@ body[data-route^="desk/"] .layout-main-section {
 .form-layout .frappe-control input.form-control:focus,
 .form-layout .frappe-control select.form-control:focus,
 .form-layout .frappe-control textarea.form-control:focus {
-    border-color: var(--btn-primary-bg, #0066CC) !important;
+    border-color: var(--desk-field-border, var(--btn-primary-bg, #0066CC)) !important;
     box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.15) !important;
     background-color: #FFFFFF !important;
 }
@@ -1271,14 +1381,14 @@ input.form-control[data-fieldtype="Color"],
     padding-right: 12px !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    line-height: 32px !important;
+    height: var(--desk-control-height, 34px) !important;
+    min-height: var(--desk-control-height, 34px) !important;
+    line-height: calc(var(--desk-control-height, 34px) - 2px) !important;
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     border-radius: var(--input-border-radius, 6px) !important;
-    border: 1px solid var(--input-border, #DCDFE6) !important;
+    border: 1px solid var(--desk-field-border, var(--input-border, #DCDFE6)) !important;
     background-color: var(--input-bg, #FFFFFF) !important;
     color: var(--input-color, #1D2129) !important;
     box-sizing: border-box !important;

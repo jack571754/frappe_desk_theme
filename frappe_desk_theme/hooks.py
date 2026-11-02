@@ -22,14 +22,22 @@ add_to_apps_screen = [
 
 # Includes in <head>
 # ------------------
-import time
+from hashlib import sha256 as _sha256
+from pathlib import Path as _Path
+
+# 资源内容变化才更新版本以免每次进程启动都让浏览器缓存失效。
+_asset_root = _Path(__file__).parent / "public"
+_asset_version = _sha256(
+	(_asset_root / "js/frappe_desk_theme.js").read_bytes()
+	+ (_asset_root / "css/frappe_desk_theme.css").read_bytes()
+).hexdigest()[:12]
 # include js, css files in header of desk.html
-app_include_css = "/assets/frappe_desk_theme/css/frappe_desk_theme.css?v={}".format(time.time())
-app_include_js = "/assets/frappe_desk_theme/js/frappe_desk_theme.js?v={}".format(time.time())
+app_include_css = "/assets/frappe_desk_theme/css/frappe_desk_theme.css?v={}".format(_asset_version)
+app_include_js = "/assets/frappe_desk_theme/js/frappe_desk_theme.js?v={}".format(_asset_version)
 
 # include js, css files in header of web template
-web_include_css = "/assets/frappe_desk_theme/css/frappe_desk_theme.css?v={}".format(time.time())
-web_include_js = "/assets/frappe_desk_theme/js/frappe_desk_theme.js?v={}".format(time.time())
+web_include_css = "/assets/frappe_desk_theme/css/frappe_desk_theme.css?v={}".format(_asset_version)
+web_include_js = "/assets/frappe_desk_theme/js/frappe_desk_theme.js?v={}".format(_asset_version)
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "frappe_desk_theme/public/scss/website"
@@ -235,4 +243,3 @@ web_include_js = "/assets/frappe_desk_theme/js/frappe_desk_theme.js?v={}".format
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-

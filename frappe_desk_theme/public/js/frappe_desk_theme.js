@@ -25,6 +25,9 @@ class FrappeDeskTheme {
      * Uses async/await pattern with graceful error handling
      */
     async init() {
+        this.loadDensity();
+        this.setupSyncListeners();
+        this.setupEventListeners();
         try {
             // Apply cached theme immediately to prevent flickering
             this.applyCachedTheme();
@@ -33,14 +36,13 @@ class FrappeDeskTheme {
             await this.loadThemeIfNeeded();
             
             // Apply fresh theme if we got new data
-            if (this.themeData) {
+            if (this.themeData && !this.previewData) {
                 this.applyTheme();
             }
             
-            this.setupEventListeners();
         } catch (error) {
             // Production-ready silent fail - apply default theme and show login box
-            this.applyTheme();
+            if (!this.previewData && !this.saveSyncPending) this.applyTheme();
             this.showLoginBoxFallback();
         }
     }
@@ -79,7 +81,9 @@ class FrappeDeskTheme {
     getCachedTheme() {
         try {
             const cached = localStorage.getItem(this.cacheKey);
-            return cached ? JSON.parse(cached) : null;
+            const parsed = cached ? JSON.parse(cached) : null;
+            return parsed?.data?.doctype === 'Desk Theme' && Number.isFinite(parsed.timestamp)
+                ? parsed : null;
         } catch (error) {
             return null;
         }
@@ -120,11 +124,7 @@ class FrappeDeskTheme {
      * Load theme only if cache is invalid or doesn't exist
      */
     async loadThemeIfNeeded() {
-        // Skip API call if cache is still valid
-        if (this.isCacheValid()) {
-            return;
-        }
-
+        // 缓存用于首屏显示，启动仍检查服务端，避免长期停留在旧主题。
         await this.loadTheme();
     }
 
@@ -134,7 +134,9 @@ class FrappeDeskTheme {
      * Handles response parsing and error states
      */
     async loadTheme() {
-        try {
+        if (this.loadingTheme) return this.loadingTheme;
+        const generation = this.loadGeneration || 0;
+        this.loadingTheme = (async () => {
             const response = await fetch('/api/method/frappe_desk_theme.api.get_custom_theme', {
                 method: 'GET',
                 headers: {
@@ -148,23 +150,26 @@ class FrappeDeskTheme {
 
             const data = await response.json();
             // Handle different response formats - some APIs wrap data in 'message' property
-            this.themeData = data?.message || data;
-            
-            if (!this.themeData) {
-                throw new Error('No theme data received');
+            const theme = data?.message || data;
+            if (theme?.doctype !== 'Desk Theme') {
+                throw new Error('主题配置无效，请稍后重试');
             }
-
-            // Cache the new theme data
-            this.setCachedTheme(this.themeData);
-            
-        } catch (error) {
-            // If API fails, try to use cached data as fallback
-            const cachedData = this.getCachedTheme();
-            if (cachedData && cachedData.data) {
-                this.themeData = cachedData.data;
-            } else {
-                throw error;
+            if (generation !== (this.loadGeneration || 0)) return this.themeData;
+            if (theme.modified && this.themeData?.modified && theme.modified < this.themeData.modified) {
+                return this.themeData;
             }
+            if (this.themeData?.modified !== theme.modified) {
+                this.footerHtmlCache = null;
+                this.footerCacheKey = null;
+            }
+            this.themeData = theme;
+            this.setCachedTheme(theme);
+            return theme;
+        })();
+        try {
+            return await this.loadingTheme;
+        } finally {
+            this.loadingTheme = null;
         }
     }
 
@@ -173,20 +178,112 @@ class FrappeDeskTheme {
      * Useful for manual theme updates or admin changes
      */
     async refreshTheme() {
-        try {
             // Clear footer cache to ensure fresh data
             this.footerHtmlCache = null;
             this.footerCacheKey = null;
             
             await this.loadTheme();
-            this.applyTheme();
+            if (!this.previewData && !this.saveSyncPending) this.applyTheme();
             
             // Dispatch event for other components
             document.dispatchEvent(new CustomEvent('themeRefreshed', {
                 detail: { themeData: this.themeData }
             }));
-        } catch (error) {
-            // Silent fail - theme refresh errors should not interrupt user experience
+            return this.themeData;
+    }
+
+    async finishSave() {
+        // 提交后的读取不能复用提交前已发出的请求；失败时保留重试标记。
+        this.saveSyncPending = true;
+        this.loadGeneration = (this.loadGeneration || 0) + 1;
+        if (this.loadingTheme) {
+            try { await this.loadingTheme; } catch (_) { /* 仍需重新读取已提交的配置。 */ }
+        }
+        await this.refreshTheme();
+        const wasPreviewing = !!this.previewData;
+        this.cancelPreview();
+        if (!wasPreviewing) this.applyTheme();
+        this.saveSyncPending = false;
+        return this.themeData;
+    }
+
+    // 预览只替换当前标签页的外观，不改变已保存配置或共享缓存。
+    previewTheme(data) {
+        this.previewData = JSON.parse(JSON.stringify(data));
+        document.documentElement.setAttribute('data-desk-preview', 'true');
+        this.applyPreview();
+    }
+
+    applyPreview() {
+        const saved = this.themeData;
+        this.themeData = this.previewData;
+        try {
+            this.applyTheme();
+        } finally {
+            this.themeData = saved;
+        }
+    }
+
+    cancelPreview() {
+        if (!this.previewData) return;
+        this.previewData = null;
+        document.documentElement.removeAttribute('data-desk-preview');
+        this.applyTheme();
+    }
+
+    densityKey() {
+        const user = typeof frappe !== 'undefined' ? frappe.session?.user : null;
+        return `frappe_desk_density:${user || 'Guest'}`;
+    }
+
+    setDensity(value, persist = true) {
+        if (!/^\/(desk|app)(\/|$)/.test(window.location.pathname)) {
+            document.documentElement.removeAttribute('data-desk-density');
+            return;
+        }
+        const density = ['comfortable', 'standard', 'compact'].includes(value) ? value : 'standard';
+        document.documentElement.setAttribute('data-desk-density', density);
+        if (persist) {
+            try { localStorage.setItem(this.densityKey(), density); } catch (_) { /* 存储不可用时本页仍生效。 */ }
+        }
+    }
+
+    loadDensity() {
+        let value = 'standard';
+        try { value = localStorage.getItem(this.densityKey()) || value; } catch (_) { /* 使用标准密度。 */ }
+        this.setDensity(value, false);
+    }
+
+    setupSyncListeners() {
+        if (this.syncListenersReady) return;
+        this.syncListenersReady = true;
+        const revalidate = () => {
+            if (document.visibilityState !== 'visible') return;
+            if (Date.now() - (this.lastSyncAttempt || 0) < 30000) return;
+            this.lastSyncAttempt = Date.now();
+            this.refreshTheme().catch(() => { /* 后台失败保留已显示的主题。 */ });
+        };
+        document.addEventListener('visibilitychange', revalidate);
+        window.addEventListener('focus', revalidate);
+        window.addEventListener('storage', (event) => {
+            if (event.key === this.densityKey()) this.loadDensity();
+            if (event.key !== this.cacheKey || !event.newValue) return;
+            const cached = this.getCachedTheme();
+            if (cached && cached.data.modified &&
+                (!this.themeData?.modified || cached.data.modified > this.themeData.modified)) {
+                this.loadGeneration = (this.loadGeneration || 0) + 1;
+                this.themeData = cached.data;
+                this.footerHtmlCache = null;
+                this.footerCacheKey = null;
+                if (!this.previewData && !this.saveSyncPending) this.applyTheme();
+            }
+        });
+        // 离开设置页恢复已保存外观，避免草稿影响业务页面。
+        if (typeof frappe !== 'undefined' && frappe.router?.on) {
+            frappe.router.on('change', () => {
+                if (!window.location.pathname.endsWith('/desk-theme')) this.cancelPreview();
+                this.loadDensity();
+            });
         }
     }
 
@@ -355,7 +452,7 @@ class FrappeDeskTheme {
      */
     setCSSVariables() {
         const root = document.documentElement;
-        const theme = this.themeData;
+        const theme = this.themeData || {};
 
         // Reset all variables to clean state
         this.clearCSSVariables();
@@ -629,6 +726,7 @@ class FrappeDeskTheme {
      */
     applyTheme() {
         this.setCSSVariables();
+        if (!this.themeData || this.previewData) return;
         this.toggleSidebar();
         this.toggleSearchBar();
         this.setDefaultApp();
@@ -682,9 +780,7 @@ class FrappeDeskTheme {
             return;
         }
 
-        if (this.getUserRoles()) {
-            searchBar.style.display = 'none';
-        }
+        searchBar.style.display = this.getUserRoles() ? 'none' : '';
     }
 
     /**
@@ -884,9 +980,11 @@ class FrappeDeskTheme {
      * Handles real-time theme changes and new element detection
      */
     setupEventListeners() {
+        if (this.eventListenersReady) return;
+        this.eventListenersReady = true;
         // Listen for theme changes - allows for runtime theme updates
         document.addEventListener('themeChanged', () => {
-            this.loadTheme().then(() => this.applyTheme());
+            this.refreshTheme().catch(() => { /* 后台刷新失败保留现有主题。 */ });
         });
 
         // Listen for DOM changes to apply theme to dynamically added elements
@@ -1033,4 +1131,4 @@ if (document.readyState === 'loading') {
 } else {
     // DOM is already loaded, initialize immediately
     window.frappeDeskTheme = new FrappeDeskTheme();
-} 
+}
