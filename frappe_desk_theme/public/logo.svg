@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="themeBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="themeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  <!-- Background Rounded Rect -->
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="url(#themeBgGrad)" filter="url(#themeShadow)" />
+
+  <!-- Subtle Grid Pattern in background -->
+  <circle cx="60" cy="60" r="42" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none" />
+
+  <!-- Palette Body -->
+  <path d="M 60 26 C 40 26 26 40 26 60 C 26 78 38 92 56 92 C 62 92 65 88 65 83 C 65 80 63 77 63 74 C 63 70 66 67 70 67 L 76 67 C 88 67 96 59 96 47 C 96 35 80 26 60 26 Z"
+        fill="#ffffff" />
+
+  <!-- Color Swatches on Palette -->
+  <circle cx="42" cy="46" r="6" fill="#f43f5e" />
+  <circle cx="58" cy="38" r="6" fill="#fbbf24" />
+  <circle cx="76" cy="44" r="6" fill="#10b981" />
+  <circle cx="82" cy="58" r="6" fill="#3b82f6" />
+
+  <!-- Thumb Hole -->
+  <ellipse cx="48" cy="74" rx="7" ry="9" fill="url(#themeBgGrad)" />
+</svg>
